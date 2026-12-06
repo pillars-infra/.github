@@ -26,11 +26,12 @@ Each component maintains its own API, CLI, charts and release artifacts. Network
 
 ### Customers
 
-| Customer | Products | Deployment status |
-| --- | --- | --- |
-| **RE8CH** | Network GitOps, PublicEdge, Advanced Fabric, AmongClusters | [![RE8CH deployment](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) |
+| Customer | Products | Deployment status | Live usage |
+| --- | --- | --- | --- |
+| **RE8CH** | Network GitOps, PublicEdge, Advanced Fabric, AmongClusters | [![RE8CH deployment](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![RE8CH usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
+| **Atlantic** | Network GitOps, AmongClusters | [![Atlantic deployment](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![Atlantic usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
 
-The badge is derived from the customer's delivery workflow in [network-gitops](https://github.com/pillars-infra/network-gitops/blob/main/customers/customers.json): `delivered`, `delivered · degraded` (all reconcile jobs passed, a gate failed), `failing` or `stale` (no run in 36 hours). It shows delivery execution, not network reachability.
+The badge is derived from the customer's delivery workflow in [network-gitops](https://github.com/pillars-infra/network-gitops/blob/main/customers/customers.json): `delivered`, `delivered · degraded` (all reconcile jobs passed, a gate failed), `failing` or `stale` (no run in 36 hours). It shows delivery execution, not network reachability. The usage badge comes from an opt-in, [declared report](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) (Pillars version, Kubernetes minor, distribution, node-count bucket); nothing else is collected.
 
 [Build and API validation status](https://pillars-infra.github.io/network-gitops/#status) distinguishes build results, API contract testing, Artifact Hub indexing and scoped runtime evidence. A passing workflow is not a claim that every customer cluster is healthy.
 
@@ -53,11 +54,12 @@ The current candidate installs into an existing Kubernetes cluster. Its local in
 
 ### 客戶
 
-| 客戶 | 使用產品 | 部署狀態 |
-| --- | --- | --- |
-| **RE8CH** | Network GitOps、PublicEdge、Advanced Fabric、AmongClusters | [![RE8CH deployment](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) |
+| 客戶 | 使用產品 | 部署狀態 | 使用情況 |
+| --- | --- | --- | --- |
+| **RE8CH** | Network GitOps、PublicEdge、Advanced Fabric、AmongClusters | [![RE8CH deployment](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![RE8CH usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
+| **Atlantic** | Network GitOps、AmongClusters | [![Atlantic deployment](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![Atlantic usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
 
-Badge 由 [network-gitops](https://github.com/pillars-infra/network-gitops/blob/main/customers/customers.json) 中該客戶的交付 workflow 推導:`delivered`(全部通過)、`delivered · degraded`(所有 reconcile job 通過,但有 gate 失敗)、`failing`(交付失敗)或 `stale`(36 小時內無執行)。它代表交付執行結果,不代表網路可達性。
+Badge 由 [network-gitops](https://github.com/pillars-infra/network-gitops/blob/main/customers/customers.json) 中該客戶的交付 workflow 推導:`delivered`(全部通過)、`delivered · degraded`(所有 reconcile job 通過,但有 gate 失敗)、`failing`(交付失敗)或 `stale`(36 小時內無執行)。它代表交付執行結果,不代表網路可達性。使用情況 badge 來自客戶自願開啟的[聲明式回報](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md)(Pillars 版本、K8s minor、發行版、節點數區間),不收集其他資料。
 
 [建置與 API 驗證狀態](https://pillars-infra.github.io/network-gitops/#status)分別呈現建置結果、API 契約測試、Artifact Hub 索引與限定範圍的執行期證據。Workflow 通過並不代表每個客戶叢集都健康。
 
