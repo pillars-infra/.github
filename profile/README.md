@@ -29,7 +29,7 @@ Each component maintains its own API, CLI, charts and release artifacts. Network
 | Customer | Products | Last successful native apply · 最近成功应用 | Usage |
 | --- | --- | --- | --- |
 | **RE8CH** | Network GitOps, PublicEdge, Advanced Fabric, AmongClusters | [![RE8CH native receipt](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-native.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![RE8CH usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
-| **Atlantic** | Network GitOps, AmongClusters, PublicEdge (UDP transit) | [![Atlantic native receipt](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-native.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![Atlantic usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
+| **Atlantic** | Network GitOps, AmongClusters, PublicEdge (authority DNS, native API, UDP transit) | [![Atlantic native receipt](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-native.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![Atlantic usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
 
 <details>
 <summary>Migration history · 迁移历史</summary>
@@ -45,7 +45,7 @@ The native column records the last successful apply. Later attempts and current 
 
 Native badges come from the released Rust installer's actual successful reconcile declaration, using the compiled release/source version and original observation hour. The independent reporting identity cannot write cluster resources. Re-reading an old record cannot refresh a stale success. Missing or disabled reporting stays explicit. The usage summary is [opt-in and allowlisted](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md). Legacy Actions delivery outcomes remain separately visible; they are not installation status.
 
-[Read the customer receipts](https://pillars-infra.github.io/network-gitops/#customers). An applied receipt does not prove all workloads ready, every component upgraded or consumer traffic accepted. Atlantic's PublicEdge scope here is UDP transit, not public DNS or Fabric installation.
+[Read the customer receipts](https://pillars-infra.github.io/network-gitops/#customers). An applied receipt does not prove all workloads ready, every component upgraded or consumer traffic accepted. Atlantic has independently verified PublicEdge authoritative DNS, its native management API and UDP transit, including CLI configuration and preservation across native reconcile. This scoped acceptance does not establish dynamic health-based DNS selection, shared-domain authorization or Fabric installation.
 
 [Build and API validation status](https://pillars-infra.github.io/network-gitops/#status) distinguishes build results, API contract testing, Artifact Hub indexing and scoped runtime evidence. A passing workflow is not a claim that every customer cluster is healthy.
 
@@ -71,7 +71,7 @@ The current candidate installs into an existing Kubernetes cluster. Its local in
 | 客戶 | 使用產品 | Last successful native apply · 最近成功应用 | 使用情況 |
 | --- | --- | --- | --- |
 | **RE8CH** | Network GitOps、PublicEdge、Advanced Fabric、AmongClusters | [![RE8CH native receipt](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-native.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![RE8CH usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
-| **Atlantic** | Network GitOps、AmongClusters、PublicEdge（UDP 交換） | [![Atlantic native receipt](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-native.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![Atlantic usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
+| **Atlantic** | Network GitOps、AmongClusters、PublicEdge（權威 DNS、原生 API、UDP 交換） | [![Atlantic native receipt](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-native.json)](https://github.com/pillars-infra/network-gitops#customer-deployments--客戶部署) | [![Atlantic usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
 
 <details>
 <summary>Migration history · 迁移历史</summary>
@@ -87,7 +87,7 @@ The current candidate installs into an existing Kubernetes cluster. Its local in
 
 原生 badge 來自正式 Rust 安裝器真正完成 reconcile 後寫入的聲明，版本由 release/source 編譯決定，保留原始成功觀察的小時。獨立的回報身分不能寫入叢集資源；重讀舊紀錄不會刷新成功時間。缺少回報、關閉回報與過期狀態保持明確。使用情況只公開自願啟用的[允許欄位](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md)。舊 Actions 交付結果另列，不能當成原生安裝狀態。
 
-[查看真實客戶回執](https://pillars-infra.github.io/network-gitops/#customers)。套用成功不代表所有工作負載就緒、每個元件已升級或消費流量通過。Atlantic 的 PublicEdge 範圍是 UDP 交換，不代表已安裝公開 DNS 或 Fabric。
+[查看真實客戶回執](https://pillars-infra.github.io/network-gitops/#customers)。套用成功不代表所有工作負載就緒、每個元件已升級或消費流量通過。Atlantic 已獨立驗證 PublicEdge 權威 DNS、原生管理 API 與 UDP 交換，包含 CLI 設定及原生 reconcile 後的設定保留。此範圍不代表動態健康導向 DNS 選擇、共享網域授權或 Fabric 已實現。
 
 [建置與 API 驗證狀態](https://pillars-infra.github.io/network-gitops/#status)分別呈現建置結果、API 契約測試、Artifact Hub 索引與限定範圍的執行期證據。Workflow 通過並不代表每個客戶叢集都健康。
 
