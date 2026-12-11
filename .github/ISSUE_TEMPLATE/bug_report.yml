@@ -1,0 +1,41 @@
+name: Bug report · 錯誤回報
+description: A reproducible problem in a released version of this product.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include credentials, kubeconfigs, private topology, customer identities or raw production telemetry. Security problems go through private vulnerability reporting, not this form.
+        請勿貼上憑證、kubeconfig、私有拓撲、客戶身分或原始生產遙測資料。
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag, chart version or image digest.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Kubernetes version and distribution, CNI, and how the product was installed.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence of steps and values that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or status (redacted)
+      render: text

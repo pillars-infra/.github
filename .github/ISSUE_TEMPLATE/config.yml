@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question, idea or show and tell · 提問與提案
+    url: https://github.com/pillars-infra/network-gitops/discussions
+    about: Ask questions and propose ideas in Discussions. Issues are for reproducible bugs and accepted work.
+  - name: Security vulnerability · 安全漏洞
+    url: https://github.com/pillars-infra/.github/blob/main/SECURITY.md
+    about: Report privately through GitHub private vulnerability reporting. Never open a public issue.
