@@ -29,24 +29,24 @@ Customer receipts, usage and validation status live in
 | | |
 | --- | --- |
 | [headlamp-public-edge](https://github.com/pillars-infra/headlamp-public-edge) | Headlamp topology console for PublicEdgeManager |
-| [public-edge-manager](https://github.com/pillars-infra/public-edge-manager) | Region and capacity aware PublicEdge health authority for Kubernetes |
+| [public-edge-manager](https://github.com/pillars-infra/public-edge-manager) | PublicEdge health authority, DNS and public service intent for Kubernetes. |
 | [advanced-fabrics-api](https://github.com/pillars-infra/advanced-fabrics-api) | CRDs, OpenAPI and provider protocols for Advanced Fabrics |
 | [advanced-fabrics-community](https://github.com/pillars-infra/advanced-fabrics-community) | Governance, roadmap, maintainers and community process |
 | [advanced-fabrics-community-profile](https://github.com/pillars-infra/advanced-fabrics-community-profile) | Organization-wide community health files for Advanced Fabrics |
 | [advanced-fabrics-conformance](https://github.com/pillars-infra/advanced-fabrics-conformance) | Black-box conformance suite for Advanced Fabrics implementations |
-| [advanced-fabrics-core](https://github.com/pillars-infra/advanced-fabrics-core) | Provider-neutral control and observation runtime for cloud-native network fabrics |
+| [advanced-fabrics-core](https://github.com/pillars-infra/advanced-fabrics-core) | Advanced Fabric core. Observable, programmable network fabric with a native management API. |
 | [advanced-fabrics-docs](https://github.com/pillars-infra/advanced-fabrics-docs) | Versioned Advanced Fabrics documentation |
 | [advanced-fabrics-examples](https://github.com/pillars-infra/advanced-fabrics-examples) | Portable Advanced Fabrics examples |
 | [advanced-fabrics-spec](https://github.com/pillars-infra/advanced-fabrics-spec) | AFEPs and normative Advanced Fabrics specifications |
 | [advanced-fabrics-website](https://github.com/pillars-infra/advanced-fabrics-website) | Advanced Fabrics project website |
-| [among-clusters](https://github.com/pillars-infra/among-clusters) | Independent control plane for recording cross-cluster collaboration state |
+| [among-clusters](https://github.com/pillars-infra/among-clusters) | Cluster enrollment and private, least-privilege federation between Kubernetes clusters. |
 | [among-clusters-community-profile](https://github.com/pillars-infra/among-clusters-community-profile) | Organization-wide collaboration policy, templates, and reusable workflows |
 | [among-clusters-website](https://github.com/pillars-infra/among-clusters-website) | Among Clusters product website |
-| [connectool](https://github.com/pillars-infra/connectool) | Provider-neutral Kubernetes OIDC and RBAC contracts for controlled cluster access |
+| [connectool](https://github.com/pillars-infra/connectool) | Provider-neutral contract for distributing AI tools through OIDC, MCP workloads and plugin marketplaces. |
 | [headlamp-advanced-fabric](https://github.com/pillars-infra/headlamp-advanced-fabric) | Read-only Headlamp client for the Advanced Fabrics Observation API |
 | [headlamp-birfucate](https://github.com/pillars-infra/headlamp-birfucate) | Headlamp inspection plugin for Birfucate metering and runtime status |
 | [headlamp-mihomos-cluster](https://github.com/pillars-infra/headlamp-mihomos-cluster) | Headlamp observability plugin for Mihomos Cluster consumers and exit providers |
 | [mihomos-cluster](https://github.com/pillars-infra/mihomos-cluster) | Kubernetes CN/global Mihomo egress fabric with per-node consumers and healthy exit providers |
-| [network-gitops](https://github.com/pillars-infra/network-gitops) | Sanitized public GitOps staging; replaces the private historical repository after verification. |
+| [network-gitops](https://github.com/pillars-infra/network-gitops) | Pillars Network installer, dependency ordering and reconcile for clusters you own. |
 | [public-edge-community-profile](https://github.com/pillars-infra/public-edge-community-profile) | Organization-wide collaboration policy, templates, and reusable workflows |
 | [public-edge-website](https://github.com/pillars-infra/public-edge-website) | Public Edge product website |
