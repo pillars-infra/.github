@@ -1,50 +1,45 @@
 <div align="center">
 
-# Pillars Cloud · 創生雲
+# Pillars Cloud · 创生云
 
-[English](https://github.com/pillars-infra) · **中文**
+**为你自己拥有的集群打造的开源网络基础设施。**
 
-[![RE8CH native receipt](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-native.json)](https://github.com/pillars-infra/network-gitops/blob/main/README.zh.md#客戶部署)
-[![契約驗證](https://github.com/pillars-infra/network-gitops/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/pillars-infra/network-gitops/actions/workflows/validate.yml?query=branch%3Amain)
+[cluster.re8ch.com](https://cluster.re8ch.com) · [安装](https://pillars-infra.github.io/network-gitops/zh.html) · [English](https://github.com/pillars-infra)
+
+[![RE8CH 原生回执](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-native.json)](https://github.com/pillars-infra/network-gitops/blob/main/README.zh.md#客户部署)
+[![契约验证](https://github.com/pillars-infra/network-gitops/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/pillars-infra/network-gitops/actions/workflows/validate.yml?query=branch%3Amain)
 
 </div>
 
-為你自己擁有的叢集打造的開源基礎設施。自帶叢集身分、設定與 artifact 儲存。每個產品都能獨立運行;RE8CH 等客戶使用的,與所有人取得的是同一套 release。
+自带集群身份、配置和制品存储。每个产品都有自己的 API、CLI、Chart 和发布版本；
+Network GitOps 负责把它们作为一个整体安装和协调。RE8CH 使用的发布版本和所有人一样。
 
-**[瀏覽 Pillars](https://pillars-infra.github.io/.github/) · [安裝 Pillars Network](https://pillars-infra.github.io/network-gitops/#start) · [已驗證候選版與安裝指令](https://github.com/pillars-infra/network-gitops/releases/tag/installer-v0.1.0-candidate.6)**
-
-| 產品 | 負責範圍 | 原始碼與發佈 |
-| --- | --- | --- |
-| **Network GitOps** | 安裝、相依順序、身分保留、reconcile 與 server-side apply | [原始碼](https://github.com/pillars-infra/network-gitops) · [安裝器發佈](https://github.com/pillars-infra/network-gitops/releases) |
-| **PublicEdge** · `edgectl` | 公開服務意圖、DNS 權威與其原生管理 API | [原始碼](https://github.com/pillars-infra/public-edge-manager) · [發佈](https://github.com/pillars-infra/public-edge-manager/releases) |
-| **Advanced Fabric** · `fabricctl` | Fabric 觀測、設定與其原生管理 API | [原始碼](https://github.com/pillars-infra/advanced-fabrics-core) · [發佈](https://github.com/pillars-infra/advanced-fabrics-core/releases) |
-| **AmongClusters** · `among` | 叢集註冊、私有聯邦與其原生管理 API | [原始碼](https://github.com/pillars-infra/among-clusters) · [發佈](https://github.com/pillars-infra/among-clusters/releases) |
-
-每個元件各自維護 API、CLI、chart 與發佈產物。Network GitOps 只消費已釘選的結果,並負責安裝與 reconcile 層。客戶平台透過這個產品邊界請求交付,不會成為受管資源的另一個寫入者。
-
-### 客戶
-
-| 客戶 | 使用產品 | 最近成功套用 | 使用情況 |
+| 产品 | CLI | 负责范围 | 网站 |
 | --- | --- | --- | --- |
-| **RE8CH** | Network GitOps、PublicEdge、Advanced Fabric、AmongClusters | [![RE8CH native receipt](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-native.json)](https://github.com/pillars-infra/network-gitops/blob/main/README.zh.md#客戶部署) | [![RE8CH usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
-| **Atlantic** | Network GitOps、AmongClusters、PublicEdge（權威 DNS、原生 API、UDP 交換） | [![Atlantic native receipt](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-native.json)](https://github.com/pillars-infra/network-gitops/blob/main/README.zh.md#客戶部署) | [![Atlantic usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
+| [**Network GitOps**](https://github.com/pillars-infra/network-gitops) | 安装程序 | 安装、依赖顺序、协调和服务端应用 | [安装中心](https://pillars-infra.github.io/network-gitops/zh.html) |
+| [**PublicEdge**](https://github.com/pillars-infra/public-edge-manager) | `edgectl` | 公开服务意图、权威 DNS 和出口 | [pbedge.org](https://pbedge.org/zh-CN/) |
+| [**Advanced Fabric**](https://github.com/pillars-infra/advanced-fabrics-core) | `fabricctl` | Fabric 观测、配置和策略 | [advfab.org](https://advfab.org/zh-CN/) |
+| [**AmongClusters**](https://github.com/pillars-infra/among-clusters) | `among` | 集群注册和私有联邦 | [amocls.org](https://amocls.org/zh-CN/) |
+
+### 客户
+
+| 客户 | 使用的产品 | 最近一次成功的原生应用 | 用量 |
+| --- | --- | --- | --- |
+| **RE8CH** | Network GitOps、PublicEdge、Advanced Fabric、AmongClusters | [![RE8CH 原生回执](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-native.json)](https://github.com/pillars-infra/network-gitops/blob/main/README.zh.md#客户部署) | [![RE8CH 用量](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
+| **Atlantic** | Network GitOps、AmongClusters、PublicEdge（权威 DNS、原生 API、UDP 中转） | [![Atlantic 原生回执](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-native.json)](https://github.com/pillars-infra/network-gitops/blob/main/README.zh.md#客户部署) | [![Atlantic 用量](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-usage.json)](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md) |
 
 <details>
-<summary>遷移歷史</summary>
+<summary>迁移历史</summary>
 
-| 客戶 | 舊交付 |
+| 客户 | 旧交付方式 |
 | --- | --- |
-| **RE8CH** | [![re8ch legacy delivery](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-delivery.json)](https://github.com/pillars-infra/network-gitops/actions/workflows/networking-reconcile.yml) |
-| **Atlantic** | [![atlantic legacy delivery](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-delivery.json)](https://github.com/pillars-infra/network-gitops/actions/workflows/networking-reconcile.yml) |
+| **RE8CH** | [![RE8CH 旧交付](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fre8ch-delivery.json)](https://github.com/pillars-infra/network-gitops/actions/workflows/networking-reconcile.yml) |
+| **Atlantic** | [![Atlantic 旧交付](https://img.shields.io/endpoint?url=https%3A%2F%2Fpillars-infra.github.io%2Fnetwork-gitops%2Fcustomer-status%2Fatlantic-delivery.json)](https://github.com/pillars-infra/network-gitops/actions/workflows/networking-reconcile.yml) |
 
 </details>
 
-此欄只記錄最近一次成功套用；不能據此推斷後續嘗試結果或目前工作負載的健康狀態。
+“原生”一列记录最近一次成功的应用，不代表之后的尝试结果或当前工作负载健康，重新读取旧记录也不会刷新它。
+公开的只有[自愿启用并经过白名单过滤的用量摘要](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md)。
+[客户回执](https://pillars-infra.github.io/network-gitops/zh.html)和[验证状态](https://pillars-infra.github.io/network-gitops/#status)单独发布。
 
-原生 badge 來自正式 Rust 安裝器真正完成 reconcile 後寫入的聲明，版本由 release/source 編譯決定，保留原始成功觀察的小時。獨立的回報身分不能寫入叢集資源；重讀舊紀錄不會刷新成功時間。缺少回報、關閉回報與過期狀態保持明確。使用情況只公開自願啟用的[允許欄位](https://github.com/pillars-infra/network-gitops/blob/main/customers/USAGE.md)。舊 Actions 交付結果另列，不能當成原生安裝狀態。
-
-[查看真實客戶回執](https://pillars-infra.github.io/network-gitops/#customers)。套用成功不代表所有工作負載就緒、每個元件已升級或消費流量通過。Atlantic 已獨立驗證 PublicEdge 權威 DNS、原生管理 API 與 UDP 交換，包含 CLI 設定及原生 reconcile 後的設定保留。此範圍不代表動態健康導向 DNS 選擇、共享網域授權或 Fabric 已實現。
-
-[建置與 API 驗證狀態](https://pillars-infra.github.io/network-gitops/#status)分別呈現建置結果、API 契約測試、Artifact Hub 索引與限定範圍的執行期證據。Workflow 通過並不代表每個客戶叢集都健康。
-
-目前的候選版安裝於既有的 Kubernetes 叢集。本機安裝器 UI 處理私密叢集憑證;GitHub Pages 只是公開的探索與設定介面。不包含 SSH 伺服器佈建與正式多租戶安裝器認證。Fabric 以觀測模式啟動,PublicEdge 啟動時不含業務服務。
+全部仓库见 [github.com/pillars-infra](https://github.com/orgs/pillars-infra/repositories)。
