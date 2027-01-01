@@ -1,0 +1,39 @@
+# Releases a product without anyone pushing a tag: it checks main, creates the tag there and starts
+# the product's own release workflow on that tag, so the signing identity stays the same.
+name: Cut a release
+on:
+  workflow_call:
+    inputs:
+      tag: {type: string, required: true, description: "New tag, such as v1.2.3"}
+      workflow: {type: string, required: true, description: "File name of the workflow that releases this tag"}
+permissions:
+  contents: read
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {contents: write, actions: write}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      WORKFLOW: ${{ inputs.workflow }}
+    steps:
+      - name: Accept only a new version from a tested main
+        run: |
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::Run this from main"; exit 1; }
+          [[ "$TAG" =~ ^([a-z]+-)?v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "::error::Not a version: $TAG"; exit 1; }
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" >/dev/null 2>&1; then echo "::error::$TAG is already released"; exit 1; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=push&per_page=100" > "$RUNNER_TEMP/runs.json"
+          jq -r '.workflow_runs[] | [.name, .conclusion // .status] | @tsv' "$RUNNER_TEMP/runs.json"
+          jq -e '[.workflow_runs[] | .conclusion // .status] | length > 0 and all(. == "success" or . == "skipped" or . == "neutral")' \
+            "$RUNNER_TEMP/runs.json" >/dev/null || { echo "::error::Not every check of $GITHUB_SHA has passed"; exit 1; }
+      - name: Create the tag and start the release
+        run: |
+          # A tag without a release is left by a run that failed. It may be tried again at the same commit only.
+          if existing=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs%2Ftags%2F$TAG" --jq .sha 2>/dev/null); then
+            [ "$existing" = "$GITHUB_SHA" ] || { echo "::error::$TAG already names $existing"; exit 1; }
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" --jq .ref
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW/dispatches" -f ref="$TAG"
+          echo "Started $WORKFLOW for $TAG at $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"

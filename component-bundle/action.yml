@@ -1,0 +1,21 @@
+name: Component files
+description: Turn a product's own charts into files that an installer can apply as they are
+inputs:
+  declaration: {description: "Path of the declaration, such as delivery/components.json", required: true}
+  output: {description: "Folder for the files", required: true}
+  images: {description: "One NAME=REPOSITORY@sha256:DIGEST per line", required: true}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DECLARATION: ${{ inputs.declaration }}
+        OUTPUT: ${{ inputs.output }}
+        IMAGES: ${{ inputs.images }}
+        HERE: ${{ github.action_path }}
+      run: |
+        python3 -m venv "$RUNNER_TEMP/component-bundle"
+        "$RUNNER_TEMP/component-bundle/bin/pip" install --quiet --disable-pip-version-check --require-hashes -r "$HERE/requirements.lock"
+        arguments=()
+        while read -r image; do [ -z "$image" ] || arguments+=(--image "$image"); done <<<"$IMAGES"
+        "$RUNNER_TEMP/component-bundle/bin/python" "$HERE/bundle.py" "$DECLARATION" "$OUTPUT" "${arguments[@]}"
