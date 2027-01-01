@@ -1,0 +1,14 @@
+{
+  "namespace": "example-system",
+  "answers": {"example-system": "installation.namespace", "placeholder.invalid": "web.domain"},
+  "components": {
+    "web": {
+      "chart": "chart",
+      "image": "runtime",
+      "values": {"domain": "placeholder.invalid"},
+      "initOnce": ["PersistentVolumeClaim"],
+      "exclude": ["*/web-extra"],
+      "append": [{"to": "Deployment", "jsonPointer": "/spec/template/spec/volumes", "value": {"name": "scratch", "emptyDir": {}}}]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+name: Component files
+on:
+  pull_request:
+    paths: ['component-bundle/**', '.github/workflows/component-bundle.yml', '.github/workflows/cut-release.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310
+        with: {version: v4.2.4}
+      - uses: ./component-bundle
+        with:
+          declaration: component-bundle/testdata/delivery/components.json
+          output: ${{ runner.temp }}/files
+          images: |
+            runtime=example.test/web@sha256:1111111111111111111111111111111111111111111111111111111111111111
+      - run: test -s "$RUNNER_TEMP/files/web.bundle.json"
+      - run: '"$RUNNER_TEMP/component-bundle/bin/python" component-bundle/test_bundle.py'
