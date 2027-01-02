@@ -11,7 +11,7 @@ features are made only when a real user needs them.
 | | What you get | What to know |
 | --- | --- | --- |
 | **The public relay** | Share a web page running on your computer by link. [Download the app](https://pilrs.org/en/download/) or use the [command line tool](https://github.com/pillars-infra/among-clusters/blob/main/docs/edge-node.md). | Early trial, no charge today. Web pages only, 3 computers per account, 10 people per page, links end after 7 days. One server and no uptime promise: do not depend on it for anything important. |
-| **Your own installation** | Run the products on your own cluster, with your keys and domain. Start at the [install center](https://pillars-infra.github.io/network-gitops/). The relay can be [run on your own server](https://github.com/pillars-infra/among-clusters/blob/main/docs/edge-node.md) too. | No account with us is needed. The installer is a candidate version: try it on a test cluster first. |
+| **Your own installation** | Run the products on your own cluster, with your keys and domain. Start at the [install center](https://pillars-infra.github.io/network-gitops/). The relay can be [run on your own server](https://github.com/pillars-infra/among-clusters/blob/main/docs/edge-node.md#run-a-relay-in-kubernetes) too. | No account with us is needed. The installer is a candidate version: try it on a test cluster first. |
 | **Help from us** | [Tell us what you need](https://pilrs.org/en/contact/): installing, connecting clusters, or running a relay for you. | Agreed case by case, in writing, before any work starts. There is no price list. |
 
 ## Where to ask
